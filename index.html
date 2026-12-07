@@ -98,7 +98,7 @@ a{color:inherit}
 .band{margin-top:clamp(28px,4vw,48px);border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;max-height:640px;width:100%}
 .band img{width:100%;height:100%;object-fit:cover}
 
-.faq{max-width:820px}
+.faq details{max-width:820px}
 .faq details{border-top:1px solid var(--line);padding:4px 0}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:17px var(--sub)}
@@ -117,6 +117,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 footer img{height:34px;width:auto;margin-bottom:12px}
 footer p{margin:0;max-width:60ch}
 
+/* education */
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink-2);max-width:56ch;margin:18px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+sup{font-size:.62em;line-height:0}
+sup a{color:var(--olive);text-decoration:none;padding:0 1px}
+.aha__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.bars{--lab:120px;--num:52px;position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 26px}
+.bars figcaption{font:14px var(--sub);color:var(--ink-2);margin-bottom:14px}
+.bars__rows{position:relative;padding-top:26px}
+.bar{display:grid;grid-template-columns:var(--lab) 1fr var(--num);align-items:center;gap:0;margin:14px 0}
+.bar__l{font-size:14px;color:var(--ink-2);padding-right:12px}
+.bar__t{display:flex;height:34px;border-radius:8px;background:#E6E0D5;overflow:hidden}
+.bar__t i{display:block;height:100%;background:#B7B39F}
+.bar__t i.plus{background:var(--olive)}
+.bar b{font:400 20px var(--display);text-align:right;color:var(--ink)}
+.bar__goal{position:absolute;top:22px;bottom:-6px;width:0;border-left:2px dashed var(--olive)}
+.bar__goal span{position:absolute;top:-22px;left:-4px;transform:translateX(-50%);white-space:nowrap;font:12.5px var(--sub);color:var(--olive)}
+.bars__n{margin:22px 0 0;font:16px var(--sub);color:var(--olive)}
+.eat{background:var(--card)}
+.foods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(26px,3.4vw,40px)}
+.food{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;background:var(--paper)}
+.food b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--display);color:var(--ink-2)}
+.food span{display:block;margin-top:10px;color:var(--ink-2)}
+.food--us{background:var(--olive);border-color:var(--olive)}
+.food--us b,.food--us span{color:#F4F2E8}
+.tbl{margin-top:clamp(26px,3.4vw,40px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.tr{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr}
+.tr>span{padding:16px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.tr:first-child>span{border-top:0}
+.th>span{font:15px var(--sub);color:var(--ink);padding-top:20px}
+.th small{display:block;font:12.5px var(--body);color:var(--muted);margin-top:3px}
+.tr>span[role=rowheader]{font:14.5px var(--sub);color:var(--ink)}
+.tr>.us{background:var(--olive);color:#EEF0E4}
+.th>.us,.th>.us small{color:#F4F2E8}
+.tr>.us sup a{color:#D6DCB6}
+.tl{list-style:none;margin:clamp(26px,3.4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:w}
+.tl li{position:relative;padding:28px 24px 24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.tl li::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--olive);opacity:.35}
+.tl li:nth-child(2)::before{opacity:.65}.tl li:nth-child(3)::before{opacity:1}
+.tl b{font:14px var(--sub);color:var(--olive)}
+.tl h3{font-size:26px;margin-top:8px}
+.tl p{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+.proof{background:var(--olive-deep);color:#D9DDC8}
+.proof h2{color:#F4F2E8}
+.proof .lede{color:#D3D8C3}
+.proof sup a{color:#D6DCB6}
+.proof__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.facts li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.facts b{font:400 44px/1 var(--display);color:#F4F2E8}
+.facts span{color:#D3D8C3}
+.src{padding:0 0 56px;font-size:13px;color:var(--muted)}
+.src h3{font:15px var(--sub);color:var(--ink-2);margin-bottom:10px;letter-spacing:0}
+.src ol{margin:0;padding-left:18px;max-width:900px}
+.src li{margin:4px 0}
+.src a{color:var(--olive)}
+
 .rise{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.stop li span{transition:none}}
@@ -125,6 +183,11 @@ footer p{margin:0;max-width:60ch}
   .hero{grid-template-columns:1fr}
   .shot{order:-1;aspect-ratio:4/3}
   .steps{grid-template-columns:1fr}
+  .aha__g,.proof__g{grid-template-columns:1fr}
+  .foods{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:1fr}
+  .tbl{overflow-x:auto}
+  .tr{min-width:640px}
 }
 @media(max-width:560px){
   .row{flex-direction:column;border-radius:20px}
@@ -181,6 +244,53 @@ footer p{margin:0;max-width:60ch}
     <div><b>$2.50</b><span>a day. Less than your coffee.</span></div>
   </div>
 
+  <section class="sect aha" id="why">
+    <div class="wrap aha__g">
+      <div>
+        <h2 class="rise">It's probably not your stomach. It's your fibre.</h2>
+        <p class="lede rise">Fibre is what keeps your gut moving on schedule. When you don't get enough, mornings get unpredictable and you end up feeling heavy and bloated by the afternoon.</p>
+        <p class="lede rise">Australian guidelines say women need about <b>25 g a day</b> and men about <b>30 g</b>. Most of us fall well short: only around <b>3 in 10 Australian adults</b> get enough.<sup><a href="#src">1,2</a></sup></p>
+      </div>
+      <figure class="bars rise" aria-label="Fibre per day for an average Australian woman">
+        <figcaption>Fibre a day, average Australian woman</figcaption>
+        <div class="bars__rows">
+        <div class="bar"><span class="bar__l">What she eats</span><span class="bar__t"><i style="width:70%"></i></span><b>21 g</b></div>
+        <div class="bar"><span class="bar__l">Plus one stick</span><span class="bar__t"><i style="width:70%"></i><i class="plus" style="width:30%"></i></span><b>30 g</b></div>
+        <div class="bar__goal" style="left:calc(var(--lab) + (100% - var(--lab) - var(--num)) * .8333)"><span>Daily target 25 g</span></div>
+        </div>
+        <p class="bars__n">One stick is 9 g, about a third of your day.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sect eat">
+    <div class="wrap">
+      <h2 class="rise">"Can't I just eat more fibre?"</h2>
+      <p class="lede rise">You can. To get the 9 g in one stick from food, every single day, on top of what you already eat, you'd need about:</p>
+      <div class="foods">
+        <div class="food rise"><b>3</b><span>bananas</span></div>
+        <div class="food rise"><b>2</b><span>apples, skin on</span></div>
+        <div class="food rise"><b>5</b><span>slices of wholemeal bread</span></div>
+        <div class="food food--us rise"><b>1</b><span>stick in your coffee</span></div>
+      </div>
+      <p class="fine rise">Approximate fibre: medium banana 3 g, medium apple 4.4 g, slice of wholemeal bread 1.9 g.<sup><a href="#src">3</a></sup> Eating well still matters. The stick just closes the gap.</p>
+    </div>
+  </section>
+
+  <section class="sect types">
+    <div class="wrap">
+      <h2 class="rise">Not all fibre is the same.</h2>
+      <p class="lede rise">Most fibre supplements are the reason people give up on fibre. Here's the difference.</p>
+      <div class="tbl rise" role="table" aria-label="Comparing fibre types">
+        <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader">Psyllium<small>e.g. husk powders</small></span><span role="columnheader">Inulin<small>e.g. chicory root</small></span><span role="columnheader" class="us">PHGG<small>Grené</small></span></div>
+        <div class="tr" role="row"><span role="rowheader">In your drink</span><span role="cell">Thickens into a gel</span><span role="cell">Dissolves</span><span role="cell" class="us">Dissolves clear</span></div>
+        <div class="tr" role="row"><span role="rowheader">Taste and texture</span><span role="cell">Gritty, has to be drunk fast</span><span role="cell">Slightly sweet</span><span role="cell" class="us">None. Coffee tastes like coffee</span></div>
+        <div class="tr" role="row"><span role="rowheader">In your gut</span><span role="cell">Bulky gel</span><span role="cell">Ferments fast. Known for gas<sup><a href="#src">5</a></sup></span><span role="cell" class="us">Ferments more slowly than inulin in lab tests<sup><a href="#src">6</a></sup></span></div>
+        <div class="tr" role="row"><span role="rowheader">Fits your routine</span><span role="cell">A glass of water, drunk quickly</span><span role="cell">Usually in gummies or blends</span><span role="cell" class="us">Any drink, hot or cold</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sect stop">
     <div class="wrap">
       <h2 class="rise">Things you stop doing.</h2>
@@ -208,12 +318,42 @@ footer p{margin:0;max-width:60ch}
     </div>
   </section>
 
+  <section class="sect days">
+    <div class="wrap">
+      <h2 class="rise">Your first 30 mornings.</h2>
+      <ol class="tl">
+        <li class="rise"><b>Week 1</b><h3>Ease in</h3><p>Half a stick a day while your gut gets used to more fibre. Then a full stick.</p></li>
+        <li class="rise"><b>Week 2</b><h3>Mornings settle</h3><p>One stick a day, every day. This is when most people start to notice their mornings getting more regular.</p></li>
+        <li class="rise"><b>Weeks 3–4</b><h3>It's just your routine</h3><p>Coffee, stick, go. The point where you stop thinking about your stomach.</p></li>
+      </ol>
+      <p class="fine rise">Everyone's gut is different. That's why you get 30 days to feel it, or your money back.</p>
+    </div>
+  </section>
+
+  <section class="sect proof">
+    <div class="wrap proof__g">
+      <div>
+        <h2 class="rise">Not another Instagram powder.</h2>
+        <p class="lede rise">PHGG has been used and studied for decades. In a review of seven studies, people taking 5–7 g of PHGG a day went to the toilet more regularly, with no side effects reported.<sup><a href="#src">4</a></sup> One Grené stick is 9 g.</p>
+      </div>
+      <ul class="facts">
+        <li class="rise"><b>1</b><span>ingredient. 9 g of PHGG and nothing else: no flavours, sweeteners or fillers.</span></li>
+        <li class="rise"><b>0</b><span>miracle claims. It won't make you lose weight and it isn't a medicine. It's fibre that's easy to take every day.</span></li>
+        <li class="rise"><b>30</b><span>days to feel the difference, or your money back.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="sect">
     <div class="wrap faq">
       <h2 class="rise" style="margin-bottom:28px">Questions.</h2>
       <details><summary>When does it launch?</summary><p>Soon. Waitlist members hear first and get the $55 first-bag price. We'll only email you once it's ready.</p></details>
       <details><summary>What is PHGG?</summary><p>Partially hydrolysed guar gum: a soluble fibre from the guar bean. It's one of the gentlest fibres there is, and it dissolves clear with no taste. 9 g per stick, nothing else added.</p></details>
       <details><summary>Will it change how my coffee tastes?</summary><p>No. It has no flavour and doesn't thicken, so your coffee looks and tastes the same. Tea, smoothies and water too.</p></details>
+      <details><summary>Is it okay to take every day?</summary><p>Yes, that's how it's meant to be used. It's a food fibre, and fibre works best as a daily habit rather than an occasional fix.</p></details>
+      <details><summary>Will it make me gassy?</summary><p>PHGG ferments slowly, so it's gentler than many fibres. Any big jump in fibre can cause some gas at first, which is why we suggest half a stick for the first week.</p></details>
+      <details><summary>I already eat pretty well. Do I need it?</summary><p>Maybe not. If you're already hitting 25–30 g of fibre a day and feel great, keep doing what you're doing. Most people who think they eat well still come in under that.</p></details>
+      <details><summary>I take medication. Is that okay?</summary><p>Fibre can slow how some medicines are absorbed, so take them at least two hours apart from your stick. If you have a gut condition, are pregnant or are unsure, check with your doctor first.</p></details>
       <details><summary>Will it help me lose weight?</summary><p>No, and we won't pretend it does. It's a daily fibre for regular mornings and feeling comfortable in your body. It's a food, not a medicine, and it doesn't treat any condition.</p></details>
     </div>
   </section>
@@ -237,6 +377,18 @@ footer p{margin:0;max-width:60ch}
     </div>
   </section>
 </main>
+
+<section class="wrap src" id="src">
+  <h3>Sources</h3>
+  <ol>
+    <li>NHMRC, Nutrient Reference Values for Australia and New Zealand: dietary fibre Adequate Intake 25 g/day (women), 30 g/day (men). <a href="https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/dietary-fibre" rel="noopener">eatforhealth.gov.au</a></li>
+    <li>Fayet-Moore et al. (2018), Dietary fibre intake in Australia, <i>Nutrients</i> 10(5):599. Average intake 21.1 g (women), 24.8 g (men); about 28% of adults meet the Adequate Intake. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5986479/" rel="noopener">PMC5986479</a></li>
+    <li>USDA FoodData Central, fibre per medium banana, medium apple and slice of whole-wheat bread. <a href="https://fdc.nal.usda.gov/" rel="noopener">fdc.nal.usda.gov</a></li>
+    <li>Kapoor et al. (2017), Impact of PHGG on constipation prevention: a systematic review and meta-analysis, <i>Journal of Functional Foods</i>. <a href="https://doaj.org/article/a0c960648a9046e69ce125917697fafe" rel="noopener">doaj.org</a></li>
+    <li>Monash University FODMAP, Fibre supplements and IBS. <a href="https://monashfodmap.com/blog/fibre-supplements-ibs/" rel="noopener">monashfodmap.com</a></li>
+    <li>In-vitro fermentation comparison of wheat dextrin, inulin and PHGG. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3708332" rel="noopener">PMC3708332</a></li>
+  </ol>
+</section>
 
 <footer>
   <div class="wrap">
