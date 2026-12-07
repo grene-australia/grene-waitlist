@@ -142,8 +142,14 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 .food span{display:block;margin-top:10px;color:var(--ink-2)}
 .food--us{background:var(--olive);border-color:var(--olive)}
 .food--us b,.food--us span{color:#F4F2E8}
+.bridge{display:flex;flex-direction:column;align-items:center;text-align:center;margin:clamp(48px,6vw,80px) auto clamp(36px,4.5vw,56px);max-width:720px}
+.bridge__line{width:2px;height:56px;background:linear-gradient(transparent,var(--olive))}
+.bridge__line--b{background:linear-gradient(var(--olive),transparent)}
+.bridge p{margin:18px 0;font:400 clamp(24px,3vw,38px)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink-2)}
+.bridge b{font-weight:400;color:var(--olive)}
+.types__h{margin-top:0}
 .tbl{margin-top:clamp(26px,3.4vw,40px);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
-.tr{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr}
+.tr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.15fr}
 .tr>span{padding:16px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 .tr:first-child>span{border-top:0}
 .th>span{font:15px var(--sub);color:var(--ink);padding-top:20px}
@@ -187,7 +193,7 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
   .foods{grid-template-columns:repeat(2,1fr)}
   .tl{grid-template-columns:1fr}
   .tbl{overflow-x:auto}
-  .tr{min-width:640px}
+  .tr{min-width:760px}
 }
 @media(max-width:560px){
   .row{flex-direction:column;border-radius:20px}
@@ -207,13 +213,13 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 <main>
   <section class="wrap hero">
     <div>
-      <span class="badge"><i></i>Launching soon in Australia</span>
+      <span class="badge"><i></i>Launching soon · first 50 get 30% off</span>
       <h1>Stop planning your life around your stomach.</h1>
       <p class="lede">Grené Fibre is one 9 g stick of PHGG fibre you tip into your morning coffee. No taste, no pills, no gross powder, no new diet. Just mornings that start right.</p>
 
       <form class="join" data-form novalidate>
         <div class="row">
-          <label class="hp">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label class="hp">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label>
           <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
           <button class="btn" type="submit">Join the waitlist</button>
         </div>
@@ -227,11 +233,11 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
           </div>
         </fieldset>
         <p class="err" role="alert" aria-live="polite"></p>
-        <p class="fine"><b>Waitlist members get their first bag for $55</b> (normally $75). No spam, just one email when it's ready.</p>
+        <p class="fine"><b>The first 50 people to join get 30% off their first bag.</b> No spam, just one email when it's ready.</p>
       </form>
       <div class="done" role="status">
         <h3>You're on the list.</h3>
-        <p>We'll email you once, when Grené Fibre is ready, with your $55 first-bag price.</p>
+        <p>If you're one of the first 50, your 30% off is locked in. We'll email you once, when Grené Fibre is ready.</p>
         <button class="btn share" type="button" data-share>Send it to a friend</button>
       </div>
     </div>
@@ -269,24 +275,26 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
       <p class="lede rise">You can. To get the 9 g in one stick from food, every single day, on top of what you already eat, you'd need about:</p>
       <div class="foods">
         <div class="food rise"><b>3</b><span>bananas</span></div>
-        <div class="food rise"><b>2</b><span>apples, skin on</span></div>
+        <div class="food rise"><b>14</b><span>sticks of celery</span></div>
         <div class="food rise"><b>5</b><span>slices of wholemeal bread</span></div>
         <div class="food food--us rise"><b>1</b><span>stick in your coffee</span></div>
       </div>
-      <p class="fine rise">Approximate fibre: medium banana 3 g, medium apple 4.4 g, slice of wholemeal bread 1.9 g.<sup><a href="#src">3</a></sup> Eating well still matters. The stick just closes the gap.</p>
-    </div>
-  </section>
+      <p class="fine rise">Approximate fibre: medium banana 3 g, medium celery stalk 0.6 g, slice of wholemeal bread 1.9 g.<sup><a href="#src">3</a></sup> Eating well still matters. The stick just closes the gap.</p>
 
-  <section class="sect types">
-    <div class="wrap">
-      <h2 class="rise">Not all fibre is the same.</h2>
-      <p class="lede rise">Most fibre supplements are the reason people give up on fibre. Here's the difference.</p>
+      <div class="bridge rise" aria-hidden="false">
+        <span class="bridge__line"></span>
+        <p>And even if you did eat all that, <b>it still wouldn't be the same fibre.</b></p>
+        <span class="bridge__line bridge__line--b"></span>
+      </div>
+
+      <h2 class="rise types__h">Not all fibre is the same.</h2>
+      <p class="lede rise">Most of the fibre in everyday food is roughage: it doesn't dissolve, it just adds bulk, and suddenly eating a lot of it can leave you more bloated, not less. Grené is a soluble fibre that dissolves completely and goes gently. Here's how it compares.</p>
       <div class="tbl rise" role="table" aria-label="Comparing fibre types">
-        <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader">Psyllium<small>e.g. husk powders</small></span><span role="columnheader">Inulin<small>e.g. chicory root</small></span><span role="columnheader" class="us">PHGG<small>Grené</small></span></div>
-        <div class="tr" role="row"><span role="rowheader">In your drink</span><span role="cell">Thickens into a gel</span><span role="cell">Dissolves</span><span role="cell" class="us">Dissolves clear</span></div>
-        <div class="tr" role="row"><span role="rowheader">Taste and texture</span><span role="cell">Gritty, has to be drunk fast</span><span role="cell">Slightly sweet</span><span role="cell" class="us">None. Coffee tastes like coffee</span></div>
-        <div class="tr" role="row"><span role="rowheader">In your gut</span><span role="cell">Bulky gel</span><span role="cell">Ferments fast. Known for gas<sup><a href="#src">5</a></sup></span><span role="cell" class="us">Ferments more slowly than inulin in lab tests<sup><a href="#src">6</a></sup></span></div>
-        <div class="tr" role="row"><span role="rowheader">Fits your routine</span><span role="cell">A glass of water, drunk quickly</span><span role="cell">Usually in gummies or blends</span><span role="cell" class="us">Any drink, hot or cold</span></div>
+        <div class="tr th" role="row"><span role="columnheader"></span><span role="columnheader">Food roughage<small>bread, skins, veg</small></span><span role="columnheader">Psyllium<small>e.g. husk powders</small></span><span role="columnheader">Inulin<small>e.g. chicory root</small></span><span role="columnheader" class="us">PHGG<small>Grené</small></span></div>
+        <div class="tr" role="row"><span role="rowheader">How you take it</span><span role="cell">Eat a lot of it, every day</span><span role="cell">Thickens into a gel</span><span role="cell">Dissolves</span><span role="cell" class="us">Dissolves clear in any drink</span></div>
+        <div class="tr" role="row"><span role="rowheader">Taste and texture</span><span role="cell">Lots of chewing</span><span role="cell">Gritty, has to be drunk fast</span><span role="cell">Slightly sweet</span><span role="cell" class="us">None. Coffee tastes like coffee</span></div>
+        <div class="tr" role="row"><span role="rowheader">In your gut</span><span role="cell">Doesn't dissolve. Adds bulk</span><span role="cell">Bulky gel</span><span role="cell">Ferments fast. Known for gas<sup><a href="#src">5</a></sup></span><span role="cell" class="us">Soluble, ferments more slowly than inulin<sup><a href="#src">6</a></sup></span></div>
+        <div class="tr" role="row"><span role="rowheader">Every day?</span><span role="cell">Hard to keep up</span><span role="cell">A glass of water, drunk quickly</span><span role="cell">Usually in gummies or blends</span><span role="cell" class="us">5 seconds in your morning coffee</span></div>
       </div>
     </div>
   </section>
@@ -347,7 +355,7 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
   <section class="sect">
     <div class="wrap faq">
       <h2 class="rise" style="margin-bottom:28px">Questions.</h2>
-      <details><summary>When does it launch?</summary><p>Soon. Waitlist members hear first and get the $55 first-bag price. We'll only email you once it's ready.</p></details>
+      <details><summary>When does it launch?</summary><p>Soon. The waitlist hears first, and the first 50 people to join get 30% off their first bag. We'll only email you once it's ready.</p></details>
       <details><summary>What is PHGG?</summary><p>Partially hydrolysed guar gum: a soluble fibre from the guar bean. It's one of the gentlest fibres there is, and it dissolves clear with no taste. 9 g per stick, nothing else added.</p></details>
       <details><summary>Will it change how my coffee tastes?</summary><p>No. It has no flavour and doesn't thicken, so your coffee looks and tastes the same. Tea, smoothies and water too.</p></details>
       <details><summary>Is it okay to take every day?</summary><p>Yes, that's how it's meant to be used. It's a food fibre, and fibre works best as a daily habit rather than an occasional fix.</p></details>
@@ -363,12 +371,12 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
       <h2 class="rise">Wear whatever you want. Morning or night.</h2>
       <form class="join" data-form novalidate>
         <div class="row">
-          <label class="hp">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label class="hp">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label>
           <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
           <button class="btn" type="submit">Join the waitlist</button>
         </div>
         <p class="err" role="alert" aria-live="polite"></p>
-        <p class="fine"><b>First bag $55 for waitlist members.</b> One email when it's ready.</p>
+        <p class="fine"><b>First 50 to join get 30% off their first bag.</b> One email when it's ready.</p>
       </form>
       <div class="done" role="status">
         <h3>You're on the list.</h3>
@@ -383,7 +391,7 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
   <ol>
     <li>NHMRC, Nutrient Reference Values for Australia and New Zealand: dietary fibre Adequate Intake 25 g/day (women), 30 g/day (men). <a href="https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/dietary-fibre" rel="noopener">eatforhealth.gov.au</a></li>
     <li>Fayet-Moore et al. (2018), Dietary fibre intake in Australia, <i>Nutrients</i> 10(5):599. Average intake 21.1 g (women), 24.8 g (men); about 28% of adults meet the Adequate Intake. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5986479/" rel="noopener">PMC5986479</a></li>
-    <li>USDA FoodData Central, fibre per medium banana, medium apple and slice of whole-wheat bread. <a href="https://fdc.nal.usda.gov/" rel="noopener">fdc.nal.usda.gov</a></li>
+    <li>USDA FoodData Central, fibre per medium banana, medium celery stalk and slice of whole-wheat bread. <a href="https://fdc.nal.usda.gov/" rel="noopener">fdc.nal.usda.gov</a></li>
     <li>Kapoor et al. (2017), Impact of PHGG on constipation prevention: a systematic review and meta-analysis, <i>Journal of Functional Foods</i>. <a href="https://doaj.org/article/a0c960648a9046e69ce125917697fafe" rel="noopener">doaj.org</a></li>
     <li>Monash University FODMAP, Fibre supplements and IBS. <a href="https://monashfodmap.com/blog/fibre-supplements-ibs/" rel="noopener">monashfodmap.com</a></li>
     <li>In-vitro fermentation comparison of wheat dextrin, inulin and PHGG. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3708332" rel="noopener">PMC3708332</a></li>
@@ -402,8 +410,10 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 
 <script>
 (function () {
-  // Signups are posted to FormSubmit, which emails each one to the inbox below.
-  var ENDPOINT = "https://formsubmit.co/ajax/orlandolupoi@outlook.com";
+  // Signups go to Web3Forms, which emails each one to the inbox linked to this key.
+  // The key is designed to be public: it can only send to that inbox.
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "PASTE_WEB3FORMS_ACCESS_KEY";
   var EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelectorAll("[data-form]").forEach(function (form) {
@@ -412,7 +422,7 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
       e.preventDefault();
       var email = form.email.value.trim();
       if (!EMAIL_OK.test(email)) { err.textContent = "That email doesn't look right. Mind checking it?"; form.email.focus(); return; }
-      if (form._honey.value) return;
+      if (form.botcheck.checked) return;
       err.textContent = ""; btn.disabled = true; btn.textContent = "Joining…";
       var picks = [].map.call(form.querySelectorAll("input[name=struggle]:checked"), function (c) { return c.value; });
       var params = new URLSearchParams(location.search);
@@ -420,13 +430,13 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "New Grené waitlist signup",
+          from_name: "Grené waitlist",
           email: email,
           wants_to_stop: picks.join(", ") || "(skipped)",
           source: params.get("utm_source") || params.get("ref") || document.referrer || "direct",
-          joined: new Date().toLocaleString("en-AU"),
-          _subject: "New Grené waitlist signup",
-          _template: "table",
-          _captcha: "false"
+          joined: new Date().toLocaleString("en-AU")
         })
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
