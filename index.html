@@ -48,6 +48,8 @@ a{color:inherit}
 .join{margin-top:28px;max-width:500px}
 .row{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px}
 .row input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px var(--body);padding:12px 16px;color:var(--ink)}
+.row input[name=name]{flex:.62;border-right:1px solid var(--line);border-radius:0}
+.join{max-width:580px}
 .btn{border:0;cursor:pointer;background:var(--olive);color:#F4F2E8;font:16px/1 var(--sub);padding:15px 22px;border-radius:999px;white-space:nowrap;transition:background .2s}
 .btn:hover{background:var(--olive-deep)}
 .btn:disabled{opacity:.6;cursor:default}
@@ -198,6 +200,7 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 @media(max-width:560px){
   .row{flex-direction:column;border-radius:20px}
   .row input{padding:12px 12px}
+  .row input[name=name]{border-right:0;border-bottom:1px solid var(--line)}
   .btn{width:100%}
   .price{grid-template-columns:1fr}
   .price div{border-left:0;border-top:1px solid var(--line);padding:20px 0}
@@ -213,13 +216,14 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 <main>
   <section class="wrap hero">
     <div>
-      <span class="badge"><i></i>Launching soon · first 50 get 30% off</span>
+      <span class="badge"><i></i><span data-spots>Launching soon · first 50 get 30% off</span></span>
       <h1>Stop planning your life around your stomach.</h1>
       <p class="lede">Grené Fibre is one 9 g stick of PHGG fibre you tip into your morning coffee. No taste, no pills, no gross powder, no new diet. Just mornings that start right.</p>
 
       <form class="join" data-form novalidate>
         <div class="row">
-          <label class="hp">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label>
+          <label class="hp">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="text" name="name" placeholder="First name" autocomplete="given-name" required aria-label="First name" maxlength="80">
           <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
           <button class="btn" type="submit">Join the waitlist</button>
         </div>
@@ -236,8 +240,8 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
         <p class="fine"><b>The first 50 people to join get 30% off their first bag.</b> No spam, just one email when it's ready.</p>
       </form>
       <div class="done" role="status">
-        <h3>You're on the list.</h3>
-        <p>If you're one of the first 50, your 30% off is locked in. We'll email you once, when Grené Fibre is ready.</p>
+        <h3 data-done-h>You're on the list.</h3>
+        <p data-done-p>If you're one of the first 50, your 30% off is locked in. We'll email you once, when Grené Fibre is ready.</p>
         <button class="btn share" type="button" data-share>Send it to a friend</button>
       </div>
     </div>
@@ -371,7 +375,8 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
       <h2 class="rise">Wear whatever you want. Morning or night.</h2>
       <form class="join" data-form novalidate>
         <div class="row">
-          <label class="hp">Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label>
+          <label class="hp">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="text" name="name" placeholder="First name" autocomplete="given-name" required aria-label="First name" maxlength="80">
           <input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
           <button class="btn" type="submit">Join the waitlist</button>
         </div>
@@ -379,8 +384,8 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
         <p class="fine"><b>First 50 to join get 30% off their first bag.</b> One email when it's ready.</p>
       </form>
       <div class="done" role="status">
-        <h3>You're on the list.</h3>
-        <p>We'll email you once, when Grené Fibre is ready.</p>
+        <h3 data-done-h>You're on the list.</h3>
+        <p data-done-p>We'll email you once, when Grené Fibre is ready.</p>
       </div>
     </div>
   </section>
@@ -410,38 +415,53 @@ sup a{color:var(--olive);text-decoration:none;padding:0 1px}
 
 <script>
 (function () {
-  // Signups go to Web3Forms, which emails each one to the inbox linked to this key.
-  // The key is designed to be public: it can only send to that inbox.
-  var ENDPOINT = "https://api.web3forms.com/submit";
-  var ACCESS_KEY = "PASTE_WEB3FORMS_ACCESS_KEY";
+  // Signups are saved to the Grené Google Sheet through a small Apps Script web app
+  // (see backend/Code.gs). Paste the deployed web-app URL here.
+  var BACKEND = "PASTE_APPS_SCRIPT_URL";
   var EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var live = /^https:\/\/script\.google\.com\//.test(BACKEND);
+
+  // Live count of discount spots left, shown in the badge once the backend answers.
+  function showSpots(left) {
+    var el = document.querySelector("[data-spots]");
+    if (!el || typeof left !== "number") return;
+    el.textContent = left > 0 ? "Launching soon · " + left + " of 50 spots at 30% off left" : "Launching soon · join the waitlist";
+  }
+  if (live) fetch(BACKEND).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) showSpots(j.spotsLeft); }).catch(function () {});
 
   document.querySelectorAll("[data-form]").forEach(function (form) {
     var wrap = form.parentNode, err = form.querySelector(".err"), btn = form.querySelector("button[type=submit]");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var email = form.email.value.trim();
+      var nameEl = form.elements["name"], name = nameEl.value.trim(), email = form.email.value.trim();
+      if (!name) { err.textContent = "What's your first name?"; nameEl.focus(); return; }
       if (!EMAIL_OK.test(email)) { err.textContent = "That email doesn't look right. Mind checking it?"; form.email.focus(); return; }
-      if (form.botcheck.checked) return;
+      if (form.website.value) return;
+      if (!live) { err.textContent = "Signups open very soon. Please check back shortly."; return; }
       err.textContent = ""; btn.disabled = true; btn.textContent = "Joining…";
       var picks = [].map.call(form.querySelectorAll("input[name=struggle]:checked"), function (c) { return c.value; });
       var params = new URLSearchParams(location.search);
-      fetch(ENDPOINT, {
+      fetch(BACKEND, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        // text/plain keeps this a "simple" request, which Apps Script accepts from other sites
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: "New Grené waitlist signup",
-          from_name: "Grené waitlist",
+          name: name,
           email: email,
-          wants_to_stop: picks.join(", ") || "(skipped)",
-          source: params.get("utm_source") || params.get("ref") || document.referrer || "direct",
-          joined: new Date().toLocaleString("en-AU")
+          wants_to_stop: picks.join(", "),
+          source: params.get("utm_source") || params.get("ref") || document.referrer || "direct"
         })
-      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (!res.ok || String(res.j.success) === "false") throw new Error(res.j.message || "failed");
+      }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || "failed");
+          var h = wrap.querySelector("[data-done-h]"), p = wrap.querySelector("[data-done-p]");
+          var first = name.split(" ")[0];
+          if (h) h.textContent = (j.duplicate ? "You're already on the list, " : "You're in, ") + first + ".";
+          if (p) p.textContent = j.discount
+            ? "You're #" + j.position + " on the waitlist, so 30% off your first bag is locked in. We'll email you once, when Grené Fibre is ready."
+            : "You're #" + j.position + " on the waitlist. We'll email you once, when Grené Fibre is ready.";
           wrap.classList.add("joined");
+          showSpots(j.spotsLeft);
           try { localStorage.setItem("grene_joined", "1"); } catch (_) {}
         })
         .catch(function () {
